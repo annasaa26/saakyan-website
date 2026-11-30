@@ -294,6 +294,10 @@ html:not(.js) .kopf__menu { display: none; }
   .einstieg__absatz { font-size: 1.1875rem; margin-top: 24px; max-width: 30em; }
   .einstieg__knoepfe { margin-top: 32px; }
 }
+/* Telefon (30.11.2026): Foto flacher, damit Überschrift und erster Knopf höher stehen. Vorher 50svh. */
+@media (max-width: 600px) {
+  .einstieg__person { height: 32svh; min-height: 220px; }
+}
 
 /* ---------- Registerblätter ---------- */
 .blatt { position: relative; z-index: 2; }
@@ -830,10 +834,11 @@ html:not(.js) .kopf__menu { display: none; }
    Schmal: kleines Hochformat rechts neben der Überschrift. */
 /* Breit: Foto füllt die linke Spalte (bis 420 px) und schließt unten mit der Spalte ab */
 .coupon__bild { margin-top: auto; padding-top: var(--space-2); width: 100%; }
-/* Breit: das Aufgabenfeld wächst mit, damit das Formular so hoch ist wie die Spalte mit dem Foto */
+/* Breit (30.11.2026): das Aufgabenfeld bleibt bei 180 px, passend zu „Zwei, drei Sätze reichen“.
+   Vorher wuchs es auf die Höhe der Fotospalte (560 px). */
 @media (min-width: 901px) {
-  .coupon__form .feld:has(textarea) { flex: 1 1 auto; }
-  .coupon__form .feld:has(textarea) textarea { flex: 1 1 auto; min-height: 160px; }
+  .coupon__form .feld:has(textarea) textarea { min-height: 180px; }
+  .coupon .coupon__bild img { aspect-ratio: 3 / 2; object-position: 50% 8%; } /* Querformat, damit beide Spalten etwa gleich hoch sind */
 }
 .coupon__bild img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0%; border-radius: var(--radius-media); }
 @media (max-width: 900px) {
@@ -1169,6 +1174,7 @@ html:not(.js) .kopf__menu { display: none; }
 .rondell {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 340px);
   gap: var(--space-5);
+  position: relative; /* Bezugsrahmen für die unsichtbaren Linktexte (.sr-only) in den Karten: ohne ihn ragten sie aus dem Rondell und machten die ganze Seite seitlich verschiebbar */
   overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
   padding: 4px 4px var(--space-5);
