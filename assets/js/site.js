@@ -42,7 +42,7 @@
       mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
       senden: 'Wird gesendet …',
       okTitel: 'Danke für deine Nachricht.',
-      okText: 'Ich melde mich innerhalb von zwei Werktagen persönlich bei dir.',
+      okText: 'Ich freue mich auf unser Gespräch.',
       fehler: 'Die Nachricht konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib mir direkt an hello@saakyan.ai.'
     };
     /* Mit JS übernimmt das Skript die Prüfung; ohne JS prüft der Browser selbst (required, type=email). */
