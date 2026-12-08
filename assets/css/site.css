@@ -1295,17 +1295,27 @@ html:not(.js) .kopf__menu { display: none; }
   gap: var(--space-6) clamp(32px, 6vw, 96px);
   align-items: start;
 }
+/* Kopf über die ganze Breite, darunter Formular und Foto auf einer Oberkante (Anna, 08.12.2026) */
+.kontakt__kopf { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--space-5); }
+.kontakt__kopf .kurzzeile { margin-bottom: 0; }
 .kontakt__links { display: flex; flex-direction: column; gap: var(--space-5); }
 .kontakt__links .kurzzeile { margin-bottom: 0; }
 .kontakt__form {
   display: flex; flex-direction: column; gap: var(--space-4);
   background: var(--surface); border-radius: var(--radius-card);
-  padding: clamp(20px, 3vw, 40px); margin-top: var(--space-3);
+  padding: clamp(20px, 3vw, 40px);
 }
 .kontakt__form textarea { min-height: 180px; }
 .kontakt__rechts { display: flex; flex-direction: column; gap: var(--space-5); }
 .kontakt__bild { border-radius: var(--radius-media); overflow: hidden; background: var(--surface); }
 .kontakt__bild img { width: 100%; height: auto; } /* ganzes Foto, kein Zuschnitt */
+/* Breit: Formular und rechte Spalte enden auf einer Unterkante, das Aufgabenfeld nimmt den Rest auf */
+@media (min-width: 901px) {
+  .kontakt { align-items: stretch; }
+  .kontakt__form { flex: 1 1 auto; }
+  .kontakt__form .feld:has(textarea) { flex: 1 1 auto; }
+  .kontakt__form .feld:has(textarea) textarea { flex: 1 1 auto; }
+}
 .kontakt__bild picture { display: contents; }
 .kontakt__direkt { font-family: var(--font-display); font-weight: var(--weight-medium); font-size: var(--text-h3-v4); line-height: 1.2; color: var(--heading); }
 @media (max-width: 900px) {
