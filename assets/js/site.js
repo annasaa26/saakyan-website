@@ -41,7 +41,8 @@
       leer: 'Bitte fülle dieses Feld aus.',
       mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
       senden: 'Wird gesendet …',
-      ok: 'Danke für deine Nachricht. Ich melde mich innerhalb von zwei Werktagen persönlich bei dir.',
+      okTitel: 'Danke für deine Nachricht.',
+      okText: 'Ich melde mich innerhalb von zwei Werktagen persönlich bei dir.',
       fehler: 'Die Nachricht konnte nicht gesendet werden. Bitte versuch es noch einmal oder schreib mir direkt an hello@saakyan.ai.'
     };
     /* Mit JS übernimmt das Skript die Prüfung; ohne JS prüft der Browser selbst (required, type=email). */
@@ -99,7 +100,22 @@
     function geschafft() {
       fertig();
       form.reset();
-      setStatus(msgs.ok, 'ok');
+      setStatus('', '');
+      /* Das Formular weicht dem Dank: gleiche Höhe wie vorher, Häkchen und Text mittig. */
+      form.style.minHeight = form.offsetHeight + 'px';
+      var dank = document.createElement('div');
+      dank.className = 'coupon__dank';
+      dank.setAttribute('role', 'status');
+      dank.setAttribute('tabindex', '-1');
+      dank.innerHTML = '<svg class="coupon__dank-zeichen" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+        '<circle cx="32" cy="32" r="32"/><path d="M19 33.5l9 9 17-19"/></svg>' +
+        '<p class="coupon__dank-titel"></p><p class="coupon__dank-text"></p>';
+      dank.querySelector('.coupon__dank-titel').textContent = msgs.okTitel;
+      dank.querySelector('.coupon__dank-text').textContent = msgs.okText;
+      form.classList.add('is-gesendet');
+      form.appendChild(dank);
+      dank.focus({ preventScroll: true });
+      if (dank.scrollIntoView) dank.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     }
     function senden(data) {
       fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
