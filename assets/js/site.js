@@ -99,8 +99,6 @@
     function geschafft() {
       fertig();
       form.reset();
-      boxes.forEach(function (b) { b.checked = false; });
-      syncFahnen();
       setStatus(msgs.ok, 'ok');
     }
     function senden(data) {
