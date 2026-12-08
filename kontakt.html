@@ -24,7 +24,7 @@
   <link rel="preload" href="/assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-sans-3-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20261208.1">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261208.1">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261208.2">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
 {
@@ -55,44 +55,22 @@
           <li><a href="/faq.html">Häufige Fragen</a></li>
           <li><a href="/ratgeber/">Ratgeber</a></li>
         </ul>
-        <a class="knopf knopf--koralle kopf__cta" href="#kontakt">Kostenloses Erstgespräch</a>
+        <a class="knopf knopf--koralle kopf__cta" href="#anfrage">Kostenloses Erstgespräch</a>
       </nav>
     </div>
   </header>
 
-  <main id="inhalt" class="seite-thema">
-    <section class="deckblatt" id="top" aria-labelledby="h1">
-      <p class="kurzzeile" data-rise style="--i:0">Kostenloses Erstgespräch · Dresden und Sachsen</p>
-      <h1 id="h1" class="deckblatt__titel">
-        <span class="zeile"><span data-line style="--i:0">Kontakt</span></span>
-      </h1>
-      <p class="deckblatt__absatz" data-rise style="--i:2">In etwa 15 Minuten klären wir, welche Aufgaben bei dir Zeit kosten oder liegen bleiben und ob ich helfen kann. Meist am Telefon, auf Wunsch per Video oder vor Ort.</p>
-    </section>
-
-    <!-- Register 6: Kontakt, das Anfrageblatt -->
-    <section class="blatt blatt--kontakt" id="kontakt" aria-labelledby="h-kontakt">
-      <div class="blatt__kante"><p class="reiter" aria-hidden="true">Kontakt</p></div>
-      <div class="coupon" data-reveal>
-        <div class="coupon__links">
-          <h2 class="coupon__titel" id="h-kontakt">Welche Aufgabe kostet jede Woche Zeit?</h2>
-          <p class="coupon__text">Zwei, drei Sätze reichen. Das Erstgespräch ist kostenlos und unverbindlich. Ich melde mich innerhalb von zwei Werktagen persönlich bei dir.</p>
-          <div class="coupon__telefon">
-            <p class="coupon__direkt">Lieber direkt sprechen?</p>
-            <dl class="kontaktwege">
-              <div><dt>E-Mail</dt><dd><a href="mailto:hello@saakyan.ai">hello@saakyan.ai</a></dd></div>
-              <div><dt>Telefon</dt><dd><a href="tel:+4915142077369">+49 151 42077369</a></dd></div>
-              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/anna-saakyan/" target="_blank" rel="noopener noreferrer">anna-saakyan<span class="sr-only"> (öffnet in neuem Tab)</span></a></dd></div>
-            </dl>
-          </div>
-          <figure class="coupon__bild">
-            <picture><source type="image/avif" srcset="/assets/fotos/anna-saakyan-kontakt.avif" width="920" height="1150">
-            <img src="/assets/fotos/anna-saakyan-kontakt.jpg" width="920" height="1150"
-                 alt="Anna Saakyan sitzt in beigem Nadelstreifen-Blazer vor grauem Studiohintergrund, die Hände auf den Knien verschränkt."></picture>
-          </figure>
-        </div>
-        <!-- Versand an Formspark wie auf der bisherigen Live-Seite. Ohne JS sendet das Formular normal (action/method),
+  <main id="inhalt" class="seite-kontakt">
+    <section class="kontakt" id="top" aria-labelledby="h1">
+      <div class="kontakt__links">
+        <p class="kurzzeile" data-rise style="--i:0">Kostenloses Erstgespräch · Dresden und Sachsen</p>
+        <h1 id="h1" class="deckblatt__titel">
+          <span class="zeile"><span data-line style="--i:0">Welche Aufgabe kostet jede Woche Zeit?</span></span>
+        </h1>
+        <p class="deckblatt__absatz" data-rise style="--i:2">Zwei, drei Sätze reichen. Das Erstgespräch ist kostenlos und unverbindlich. Ich melde mich innerhalb von zwei Werktagen persönlich bei dir.</p>
+        <!-- Versand an Formspark wie auf der Startseite. Ohne JS sendet das Formular normal (action/method),
              mit JS prüft site.js die Felder, holt die Botpoison-Lösung und sendet per fetch. -->
-        <form class="coupon__form" id="anfrage" action="https://submit-form.com/pztxt6yRU" method="POST">
+        <form class="kontakt__form" id="anfrage" action="https://submit-form.com/pztxt6yRU" method="POST" data-rise style="--i:3">
           <input type="hidden" name="_append" value="false">
           <div class="falle" aria-hidden="true">
             <label for="f-falle">Dieses Feld bitte leer lassen</label>
@@ -114,10 +92,25 @@
             <p class="feld__hinweis" id="f-aufgabe-hinweis">Noch keine konkrete Aufgabe? Dann beschreib kurz, was besser laufen soll.</p>
             <p class="feld__fehler" id="f-aufgabe-fehler" aria-live="polite" hidden></p>
           </div>
-          <button class="knopf knopf--dunkel coupon__senden" type="submit">Nachricht senden</button>
+          <button class="knopf knopf--koralle coupon__senden" type="submit">Nachricht senden</button>
           <p class="coupon__hinweis">Mit dem Absenden werden deine Angaben zur Bearbeitung deiner Anfrage verarbeitet. Weitere Informationen in meiner <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
           <p class="coupon__status" role="status" aria-live="polite"></p>
         </form>
+      </div>
+      <div class="kontakt__rechts">
+        <figure class="kontakt__bild">
+          <picture><source type="image/avif" srcset="/assets/fotos/anna-saakyan-kontakt.avif" width="920" height="1150">
+          <img src="/assets/fotos/anna-saakyan-kontakt.jpg" width="920" height="1150"
+               alt="Anna Saakyan sitzt in beigem Nadelstreifen-Blazer vor grauem Studiohintergrund, die Hände auf den Knien verschränkt."></picture>
+        </figure>
+        <div class="kontakt__wege">
+          <h2 class="kontakt__direkt">Lieber direkt sprechen?</h2>
+          <dl class="kontaktwege">
+            <div><dt>E-Mail</dt><dd><a href="mailto:hello@saakyan.ai">hello@saakyan.ai</a></dd></div>
+            <div><dt>Telefon</dt><dd><a href="tel:+4915142077369">+49 151 42077369</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/anna-saakyan/" target="_blank" rel="noopener noreferrer">anna-saakyan<span class="sr-only"> (öffnet in neuem Tab)</span></a></dd></div>
+          </dl>
+        </div>
       </div>
     </section>
   </main>

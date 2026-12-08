@@ -430,7 +430,7 @@ html:not(.js) .kopf__menu { display: none; }
   display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; column-gap: var(--space-3);
 }
 .kontaktwege dt { font-size: 0.875rem; font-weight: var(--weight-semibold); letter-spacing: 0.02em; }
-.coupon__telefon a { color: var(--text); font-weight: var(--weight-semibold); text-decoration-thickness: 2px; display: inline-flex; min-height: 44px; align-items: center; overflow-wrap: anywhere; }
+.coupon__telefon a, .kontakt__wege a { color: var(--text); font-weight: var(--weight-semibold); text-decoration-thickness: 2px; display: inline-flex; min-height: 44px; align-items: center; overflow-wrap: anywhere; }
 .coupon__hinweis { font-size: var(--text-small); line-height: 1.5; }
 .coupon__hinweis a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .coupon__form {
@@ -831,8 +831,11 @@ html:not(.js) .kopf__menu { display: none; }
 /* Breit (30.11.2026): das Aufgabenfeld bleibt bei 180 px, passend zu „Zwei, drei Sätze reichen“.
    Vorher wuchs es auf die Höhe der Fotospalte (560 px). */
 @media (min-width: 901px) {
-  .coupon__form .feld:has(textarea) textarea { min-height: 180px; }
-  .coupon .coupon__bild img { aspect-ratio: 3 / 2; object-position: 50% 8%; } /* Querformat, damit beide Spalten etwa gleich hoch sind */
+  .coupon__form .feld:has(textarea) textarea { min-height: 220px; }
+  /* Das Foto bleibt ungeschnitten im Hochformat (Anna, 08.12.2026: kein Zuschnitt). Damit die Spalten trotzdem
+     etwa gleich hoch sind, ist es schmaler und das Formular steht mittig zur Spalte. */
+  .coupon__bild { max-width: 260px; }
+  .coupon__form { justify-content: center; }
 }
 .coupon__bild img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0%; border-radius: var(--radius-media); }
 @media (max-width: 900px) {
@@ -1280,3 +1283,36 @@ html:not(.js) .kopf__menu { display: none; }
 .karte__bild { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: calc(var(--radius-card) / 2); }
 .beitrag__bild--leer, .karte__bild--leer { background: var(--surface); display: grid; place-items: center; color: var(--text-secondary); font-size: var(--text-small); }
 .karte__bild--leer { background: var(--surface); }
+
+
+/* =====================================================================
+   Kontaktseite (kontakt.html, 08.12.2026)
+   Eigener Aufbau, keine Kopie des Anfrageblatts der Startseite: links Überschrift und Formular
+   auf Sand, rechts das Foto ungeschnitten im Hochformat mit den direkten Kontaktwegen.
+   Koralle nur am Sendeknopf.
+   ===================================================================== */
+.kontakt {
+  max-width: var(--page-max); margin: 0 auto;
+  padding: clamp(16px, 4vw, 56px) var(--gutter) var(--section-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 30vw, 400px);
+  gap: var(--space-6) clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.kontakt__links { display: flex; flex-direction: column; gap: var(--space-5); }
+.kontakt__links .kurzzeile { margin-bottom: 0; }
+.kontakt__form {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  background: var(--surface); border-radius: var(--radius-card);
+  padding: clamp(20px, 3vw, 40px); margin-top: var(--space-3);
+}
+.kontakt__form textarea { min-height: 180px; }
+.kontakt__rechts { display: flex; flex-direction: column; gap: var(--space-5); }
+.kontakt__bild { border-radius: var(--radius-media); overflow: hidden; background: var(--surface); }
+.kontakt__bild img { width: 100%; height: auto; } /* ganzes Foto, kein Zuschnitt */
+.kontakt__bild picture { display: contents; }
+.kontakt__direkt { font-family: var(--font-display); font-weight: var(--weight-medium); font-size: var(--text-h3-v4); line-height: 1.2; color: var(--heading); }
+@media (max-width: 900px) {
+  .kontakt { grid-template-columns: minmax(0, 1fr); }
+  .kontakt__bild { max-width: 420px; }
+}
