@@ -1,37 +1,21 @@
 /* saakyan.ai, gemeinsame Gestaltung aller Seiten (Startseite, Leistungen und Preise, Impressum, Datenschutz)
    Stand 28.10.2026. Hervorgegangen aus entwuerfe/relaunch-2610/startseite/startseite.css.
    Richtung „Die Beratungsmappe“: Jeder Abschnitt ist ein Registerblatt mit eigenem Reiter.
-   Wird nach assets/css/tokens.css eingebunden. tokens.css bleibt unverändert (ältere Entwürfe nutzen sie),
-   die endgültigen Farbwerte vom 28.10. stehen deshalb hier als :root-Überschreibungen.
+   Wird nach assets/css/tokens.css eingebunden. Farben und Schriftgrößen stehen seit 08.12.2026 nur noch dort.
    Kontraste: --text auf --bg 11,5:1, --brand auf --bg 7,7:1, --text auf Koralle 5,5:1.
    Koralle nie als Schriftfarbe auf hellem Grund und nie mit weißer Schrift. #fff nur für Formularfelder.
 
    Gliederung: Grundlagen · Kopf · Einstieg · Registerblätter · Startseite · Fuß · Bewegung ·
    Breiten · Leistungen und Preise · Rechtsseiten */
 
-/* ---------- Endgültige Farben (Entscheidung 28.10.2026) ---------- */
+/* ---------- Bewegung, Maße der Reiter, Zackenkanten ---------- */
 :root {
-  --bg: #FAF8F5;         /* Hintergrund, 11,5:1 mit --text, 7,7:1 mit --brand */
-  --surface: #F2EEEA;    /* Zettel, Registerblätter */
-  --text: #403233;       /* Fließtext und Überschriften */
-  --brand: #215663;      /* Petrol */
-  --brand-dark: #17424F; /* Petrol dunkel, Fuß */
-  --accent: #E89B7C;     /* Koralle: Text darauf immer --text (5,5:1); auf --brand-dark 4,9:1 nur Grafik */
-
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --t-press: 140ms;
   --t-hover: 180ms;
   --t-ui: 240ms;
   --t-reveal: 800ms;
-
-  /* Eine Skala für alle vier Seiten (Überarbeitung 4b): H1 > H2/Reiter > H3 > Text.
-     Bei 1280 px etwa: H1 Startseite 58, H1 Unterseiten 58, Reiter/H2 29, H3 24, Aussage 24, Text 18. */
-  --text-display: clamp(2rem, 3.6vw, 3.5rem);   /* H1 Startseite, HeroV2 (12.11.2026): etwa 52 px bei 1440 */
-  --text-h1-unter: clamp(2rem, 3.6vw, 3.5rem);   /* H1 Unterseiten: seit 12.11.2026 gleich groß wie die Startseite (HeroV2) */
-  --text-reiter: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);   /* Reiter und H2 */
-  --text-gross: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);      /* Aussagesätze */
-  --text-h3-v4: clamp(1.1875rem, 1.05rem + 0.45vw, 1.5rem);   /* H3 */
 
   --band: 56px;
   --reiter-hoch: 44px;
@@ -458,7 +442,7 @@ html:not(.js) .kopf__menu { display: none; }
 .feld label { font-weight: var(--weight-semibold); font-size: var(--text-body); color: var(--text); }
 .feld input, .feld textarea {
   width: 100%; min-height: 52px;
-  background: #fff; color: var(--text);
+  background: var(--field-bg); color: var(--text);
   border: 2px solid var(--brand-dark);
   border-radius: var(--radius-control);
   padding: var(--space-3) var(--space-4);
@@ -525,6 +509,16 @@ html:not(.js) .kopf__menu { display: none; }
 
   .js .shutter { clip-path: inset(0 0 100% 0); transition: clip-path 1100ms var(--ease-in-out); }
   .js .is-in .shutter { clip-path: inset(0 0 0 0 round var(--radius-media)); }
+
+  /* Sicherung (08.12.2026): site.js setzt .js-ok, sobald es läuft. Fehlt das Skript (Netzfehler, Blocker),
+     zeigt diese Regel nach 2,5 s alles, was sonst auf die Einblendung wartet. Ohne sie blieben Ablauf,
+     Fragen und Kontaktformular unsichtbar. Kein Inline-Skript nötig, die CSP bleibt unverändert. */
+  .js:not(.js-ok) [data-reveal], .js:not(.js-ok) [data-reveal-item] { animation: notfall-sichtbar 1ms linear 2.5s forwards; }
+  .js:not(.js-ok) .shutter { animation: notfall-bild 1ms linear 2.5s forwards; }
+  .js:not(.js-ok) .blatt__kante > .reiter, .js:not(.js-ok) .reiter--titel { animation: notfall-reiter 1ms linear 2.5s forwards; }
+  @keyframes notfall-sichtbar { to { opacity: 1; transform: none; } }
+  @keyframes notfall-bild { to { clip-path: inset(0 0 0 0 round var(--radius-media)); } }
+  @keyframes notfall-reiter { to { translate: 0 0; } }
 
 }
 @keyframes rise { to { opacity: 1; transform: none; } }
@@ -960,7 +954,7 @@ html:not(.js) .kopf__menu { display: none; }
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .alltag__reiter a[aria-current="true"] { background: var(--brand); color: var(--bg); }
-@media (hover: hover) and (pointer: fine) { .alltag__reiter a:not([aria-current="true"]):hover { background: #E8E1D5; } }
+@media (hover: hover) and (pointer: fine) { .alltag__reiter a:not([aria-current="true"]):hover { background: var(--surface-hover); } }
 
 .alltag__band {
   margin-top: var(--space-5); max-width: 100%;
@@ -1024,7 +1018,7 @@ html:not(.js) .kopf__menu { display: none; }
 .tag li { display: flex; gap: var(--space-4); padding: 10px 12px; border-radius: var(--radius-control); background: var(--surface); }
 .tag li + li { margin-top: 4px; }
 .tag span { width: 3.2em; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
-.tag__frei { background: #DCE8E9 !important; color: var(--brand); font-weight: var(--weight-semibold); }
+.tag__frei { background: var(--brand-tint) !important; color: var(--brand); font-weight: var(--weight-semibold); }
 .schirm__suche { margin-bottom: var(--space-3); padding: 10px 12px 10px 38px; border-radius: 999px; background: var(--surface); position: relative; font-weight: var(--weight-semibold); }
 .schirm__suche::before { content: ""; position: absolute; left: 14px; top: 50%; width: 12px; height: 12px; margin-top: -8px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--brand); } /* taste-skill-ignore: Bildschirm-Fragment (data-ui) */
 .schirm__suche::after { content: ""; position: absolute; left: 25px; top: 50%; width: 6px; height: 2px; margin-top: 4px; background: var(--brand); transform: rotate(45deg); }
@@ -1057,7 +1051,9 @@ html:not(.js) .kopf__menu { display: none; }
   .fall { --p: 18px; }
   .fall__vorher, .fall__danach { padding-top: 16px; font-size: var(--text-small); line-height: 1.5; }
   .fall__marke { font-size: 1.125rem; margin-bottom: 2px; }
-  .schirm { margin: 10px var(--p) 16px; padding: 12px; font-size: 0.8125rem; line-height: 1.4; }
+  .schirm { margin: 10px var(--p) 16px; padding: 12px; font-size: var(--text-label); line-height: 1.4; } /* 14 px, kleinste Größe der Seite (08.12.2026, vorher 13 px) */
+  /* Kopfzeile der Mini-Bildschirme: bei wenig Platz rutscht die Marke unter den Titel, statt ihn in vier Zeilen zu quetschen oder (bei 320 px) über den Rand zu ragen */
+  .schirm__kopf { flex-wrap: wrap; row-gap: 6px; }
   .aufgaben li { flex-direction: row; justify-content: space-between; gap: var(--space-3); padding-left: 34px; }
   .aufgaben li::before { left: 10px; top: 9px; width: 14px; height: 14px; }
   .schirm--verstreut .blase:nth-child(n+3) { display: none; }
