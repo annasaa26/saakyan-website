@@ -89,26 +89,31 @@
 
 :root {
   /* ---------- Farben: vorgegeben ---------- */
-  --bg:            #F8F5EF;  /* Hintergrund, ca. 60 % */
-  --surface:       #F1ECE3;  /* Zweitfläche, Abschnittswechsel, Karten */
-  --text:          #403233;  /* Fließtext und Überschriften, 11,2:1 auf --bg */
-  --brand:         #215663;  /* Petrol: Links, Akzente, Wortmarke, sekundäre Buttons, 7,5:1 */
+  /* Endgültige Werte vom 28.10.2026. Bis 08.12.2026 standen sie als Überschreibung in site.css,
+     seitdem ist diese Datei die einzige Quelle. Kontraste am 08.12.2026 neu berechnet (WCAG 2). */
+  --bg:            #FAF8F5;  /* Hintergrund, ca. 60 % */
+  --surface:       #F2EEEA;  /* Zweitfläche, Zettel, Registerblätter, Karten */
+  --text:          #403233;  /* Fließtext und Überschriften, 11,5:1 auf --bg */
+  --brand:         #215663;  /* Petrol: Links, Akzente, Wortmarke, sekundäre Buttons, 7,7:1 auf --bg */
   --brand-dark:    #17424F;  /* Hover, Footer-Fläche */
-  --accent:        #E08E6D;  /* Koralle: Hauptbutton, kleine Markierungen, unter 5 % */
-  --accent-dark:   #A65D43;  /* Reserve: nur Text auf --bg (4,5:1), nicht auf --surface */
+  --accent:        #E89B7C;  /* Koralle: Hauptbutton, kleine Markierungen. Text darauf immer --text (5,5:1); auf --brand-dark 4,9:1 nur Grafik */
+  --accent-dark:   #A65D43;  /* Reserve: nur Text auf --bg (4,6:1), nicht auf --surface (4,3:1) */
 
   /* ---------- Farben: abgeleitet ---------- */
-  --text-secondary:  #5E4F4F;  /* Nebentext, 7,1:1 auf --bg, 6,6:1 auf --surface */
-  --text-muted:      #6E6060;  /* Labels, Hinweise, 5,5:1 auf --bg, 5,1:1 auf --surface */
+  --text-secondary:  #5E4F4F;  /* Nebentext, 7,3:1 auf --bg, 6,7:1 auf --surface */
+  --text-muted:      #6E6060;  /* Labels, Hinweise, 5,6:1 auf --bg, 5,2:1 auf --surface */
   --line:            #E2D9CD;  /* nur dekorativ (Tabellen, Akkordeon), kein Bedeutungsträger */
-  --line-field:      #8C7D78;  /* Formularrahmen, 3,6:1 auf --bg (Nicht-Text-Kontrast ab 3:1) */
-  --error:           #A3123A;  /* Fehler: Karmin, 7,1:1 auf --bg, Farbton 343° gegenüber Koralle 17° */
+  --line-field:      #8C7D78;  /* Formularrahmen, 3,7:1 auf --bg (Nicht-Text-Kontrast ab 3:1) */
+  --error:           #A3123A;  /* Fehler: Karmin, 7,3:1 auf --bg, Farbton 343° gegenüber Koralle 17° */
   --error-bg:        #FBEDEF;  /* Fläche unter Fehlermeldung, Text darauf 10,7:1 */
-  --on-dark:         var(--bg);       /* Schrift auf --brand-dark, 10:1 */
+  --on-dark:         var(--bg);       /* Schrift auf --brand-dark, 10,3:1 */
   --on-dark-muted:   #BFD0D3;         /* Nebentext im Footer, 6,8:1 auf --brand-dark */
-  --on-accent:       var(--text);     /* Schrift auf Koralle, 4,8:1. Nie Weiß. */
-  --heading-strong:  #1D1C19;  /* Testpunkt: Vergleichsfarbe für Überschriften, 15,7:1 */
+  --on-accent:       var(--text);     /* Schrift auf Koralle, 5,5:1. Nie Weiß. */
+  --heading-strong:  #1D1C19;  /* Testpunkt: Vergleichsfarbe für Überschriften, 16,1:1 */
   --heading:         var(--text);
+  --surface-hover:   #E8E1D5;  /* Reiter der Startseite beim Überfahren, --text darauf 9,4:1 */
+  --brand-tint:      #DCE8E9;  /* helle Petrolfläche (Marke „frei“ im Dienstplan), --brand darauf 6,5:1 */
+  --field-bg:        #fff;     /* Formularfelder, einzige weiße Fläche */
 
   /* ---------- Schriften ---------- */
   --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
@@ -121,10 +126,18 @@
 
   /* ---------- Schriftgrößen (fluid von 375 bis 1280 px) ---------- */
   /* H1: "Verwaltungsaufwand." muss bei 320 px in eine Zeile passen */
+  /* Die vier folgenden Größen nutzen nur ältere Entwürfe. Die Seiten lesen die Skala darunter. */
   --text-h1:    clamp(1.875rem, 0.9rem + 5.3vw, 4.5rem);   /* 32 (320) · 34 (375) → 72 px */
   --text-h2:    clamp(1.875rem, 1.3rem + 2.4vw, 3rem);     /* 30 → 48 px */
   --text-h3:    clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);  /* 22 → 28 px */
   --text-lead:  clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem); /* 19 → 22 px */
+  /* Skala der Seiten (Überarbeitung 4b): H1 > H2/Reiter > H3 > Text.
+     Bei 1280 px etwa: H1 46, Reiter/H2 29, H3 24, Aussage 24, Text 18. */
+  --text-display:  clamp(2rem, 3.6vw, 3.5rem);                  /* H1 Startseite, etwa 52 px bei 1440 */
+  --text-h1-unter: var(--text-display);                         /* H1 Unterseiten: seit 12.11.2026 gleich groß */
+  --text-reiter:   clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);   /* Reiter und H2 */
+  --text-gross:    clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);     /* Aussagesätze */
+  --text-h3-v4:    clamp(1.1875rem, 1.05rem + 0.45vw, 1.5rem);  /* H3 */
   --text-body:  1.125rem;   /* 18 px auf allen Breiten (Source Sans hat eine kleine x-Höhe) */
   --text-small: 1rem;       /* 16 px: Hinweise, Preisnotiz, Footer */
   --text-label: 0.875rem;   /* 14 px: Labels, kleinste Größe auf der Seite */

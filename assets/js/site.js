@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js-ok'); /* schaltet die CSS-Sicherung für den Skriptausfall ab (site.css, „Sicherung“) */
 
   /* ---------- Menü ---------- */
   var menuBtn = document.querySelector('.kopf__menu');
