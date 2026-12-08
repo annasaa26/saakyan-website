@@ -828,14 +828,10 @@ html:not(.js) .kopf__menu { display: none; }
    Schmal: kleines Hochformat rechts neben der Überschrift. */
 /* Breit: Foto füllt die linke Spalte (bis 420 px) und schließt unten mit der Spalte ab */
 .coupon__bild { margin-top: auto; padding-top: var(--space-2); width: 100%; }
-/* Breit (30.11.2026): das Aufgabenfeld bleibt bei 180 px, passend zu „Zwei, drei Sätze reichen“.
-   Vorher wuchs es auf die Höhe der Fotospalte (560 px). */
+/* Breit: das Aufgabenfeld wächst mit, damit das Formular so hoch ist wie die Spalte mit dem Foto */
 @media (min-width: 901px) {
-  .coupon__form .feld:has(textarea) textarea { min-height: 220px; }
-  /* Das Foto bleibt ungeschnitten im Hochformat (Anna, 08.12.2026: kein Zuschnitt). Damit die Spalten trotzdem
-     etwa gleich hoch sind, ist es schmaler und das Formular steht mittig zur Spalte. */
-  .coupon__bild { max-width: 260px; }
-  .coupon__form { justify-content: center; }
+  .coupon__form .feld:has(textarea) { flex: 1 1 auto; }
+  .coupon__form .feld:has(textarea) textarea { flex: 1 1 auto; min-height: 160px; }
 }
 .coupon__bild img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0%; border-radius: var(--radius-media); }
 @media (max-width: 900px) {
