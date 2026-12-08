@@ -594,6 +594,21 @@ html:not(.js) .kopf__menu { display: none; }
 /* Formular: Honigtopf für Bots, für Menschen unsichtbar; Statusmeldungen */
 .falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* taste-skill-ignore: unsichtbarer Honigtopf, keine Linie */
 .coupon__status.is-fehler { color: var(--error); }
+/* Nach dem Absenden (08.12.2026): Felder weg, Häkchen und Dank mittig im Formularfeld */
+.is-gesendet > :not(.coupon__dank) { display: none; }
+.is-gesendet { justify-content: center; }
+.coupon__dank { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); padding: var(--space-5) 0; outline: none; }
+.coupon__dank-zeichen { width: 64px; height: 64px; margin-bottom: var(--space-2); }
+.coupon__dank-zeichen circle { fill: var(--brand); }
+.coupon__dank-zeichen path { fill: none; stroke: var(--bg); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.coupon__dank-titel { font-family: var(--font-display); font-weight: var(--weight-medium); font-size: var(--text-h3-v4); line-height: 1.2; color: var(--heading); }
+.coupon__dank-text { max-width: 34ch; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .coupon__dank { animation: dank-ein 500ms var(--ease) both; }
+  .coupon__dank-zeichen path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: dank-haken 450ms var(--ease) 250ms forwards; }
+}
+@keyframes dank-ein { from { opacity: 0; transform: translateY(8px); } }
+@keyframes dank-haken { to { stroke-dashoffset: 0; } }
 
 /* Lange Reiter dürfen auf schmalen Bildschirmen umbrechen statt über den Rand zu ragen */
 @media (max-width: 600px) {
