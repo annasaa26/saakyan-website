@@ -478,6 +478,16 @@ html:not(.js) .kopf__menu { display: none; }
 .fuss__copy { color: var(--on-dark-muted); font-size: var(--text-small); }
 .fuss__hoch { grid-column: 2; justify-self: end; }
 .fuss a:focus-visible { outline: var(--focus-ring-on-dark); }
+/* Handy: Links in zwei ruhigen Spalten, Ortsangabe in eigener Zeile ohne Trennpunkt */
+@media (max-width: 600px) {
+  .fuss__zeilen { grid-column: 1 / -1; grid-row: 2; }
+  .fuss__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
+  /* „Nach oben“ liegt in derselben Rasterzeile rechts unten, auf Höhe der Copyright-Zeile */
+  .fuss__hoch { grid-row: 2; align-self: end; margin-bottom: -10px; }
+  .fuss__claim { text-wrap: wrap; }
+  .fuss__trenner { display: none; }
+  .fuss__ort { display: block; }
+}
 
 /* Unterstreichung von „von vorn?“ (HeroV2: dünne Linie statt Markerbalken), Koralle nur als Fläche */
 .betont-marker { position: relative; display: inline-block; z-index: 0; white-space: nowrap; }
@@ -1198,6 +1208,8 @@ html:not(.js) .kopf__menu { display: none; }
 }
 .karte__link { margin-top: auto; }
 .thema--schmal { padding-top: clamp(32px, 4vw, 56px); }
+/* „Wie es losgeht“ ohne Seitenkasten: Text beginnt an der linken Kante */
+.thema--schmal .thema__text { grid-column: 1 / -1; }
 
 /* Häufige Fragen nach Gruppen (faq.html) */
 .fragen--gruppen { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
