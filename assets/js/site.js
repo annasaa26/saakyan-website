@@ -194,6 +194,33 @@
     var band = s.querySelector('.stimmen__band');
     var pfeile = s.querySelector('.stimmen__pfeile');
     if (!band || !pfeile) return;
+    /* Lange Bewertungen einklappen, „Weiterlesen“ klappt sie auf */
+    s.querySelectorAll('.stimme').forEach(function (k, n) {
+      var text = k.querySelector('.stimme__text');
+      if (!text) return;
+      text.id = text.id || 'stimme-text-' + n;
+      var knopf = document.createElement('button');
+      knopf.type = 'button'; knopf.className = 'stimme__mehr';
+      knopf.setAttribute('aria-controls', text.id); knopf.setAttribute('aria-expanded', 'false');
+      knopf.textContent = 'Weiterlesen';
+      text.insertAdjacentElement('afterend', knopf);
+      text.classList.add('ist-zu');
+      function pruefe() {
+        if (knopf.getAttribute('aria-expanded') === 'true') return;
+        text.classList.add('ist-zu');
+        var zuLang = text.scrollHeight > text.clientHeight + 2;
+        knopf.hidden = !zuLang;
+        if (!zuLang) text.classList.remove('ist-zu');
+      }
+      knopf.addEventListener('click', function () {
+        var auf = knopf.getAttribute('aria-expanded') !== 'true';
+        knopf.setAttribute('aria-expanded', String(auf));
+        text.classList.toggle('ist-zu', !auf);
+        knopf.textContent = auf ? 'Weniger anzeigen' : 'Weiterlesen';
+      });
+      window.addEventListener('resize', pruefe);
+      pruefe();
+    });
     var knoepfe = pfeile.querySelectorAll('button');
     function schritt() { var k = band.querySelector('.stimme'); return k ? k.getBoundingClientRect().width + parseFloat(getComputedStyle(band).columnGap || 0) : band.clientWidth; }
     function stand() {
