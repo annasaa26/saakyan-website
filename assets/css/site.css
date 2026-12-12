@@ -8,7 +8,7 @@
    Gliederung: Grundlagen · Kopf · Einstieg · Registerblätter · Startseite · Fuß · Bewegung ·
    Breiten · Leistungen und Preise · Rechtsseiten */
 
-/* ---------- Bewegung, Maße der Reiter, Zackenkanten ---------- */
+/* ---------- Bewegung, Maße der Reiter ---------- */
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -30,8 +30,6 @@
   --x-fragen: 0.69;
   --x-kontakt: 0.92;
 
-  --zack-unten: polygon(0 0, 100% 0, 100% 100%, 97.5% calc(100% - 10px), 95% 100%, 92.5% calc(100% - 10px), 90% 100%, 87.5% calc(100% - 10px), 85% 100%, 82.5% calc(100% - 10px), 80% 100%, 77.5% calc(100% - 10px), 75% 100%, 72.5% calc(100% - 10px), 70% 100%, 67.5% calc(100% - 10px), 65% 100%, 62.5% calc(100% - 10px), 60% 100%, 57.5% calc(100% - 10px), 55% 100%, 52.5% calc(100% - 10px), 50% 100%, 47.5% calc(100% - 10px), 45% 100%, 42.5% calc(100% - 10px), 40% 100%, 37.5% calc(100% - 10px), 35% 100%, 32.5% calc(100% - 10px), 30% 100%, 27.5% calc(100% - 10px), 25% 100%, 22.5% calc(100% - 10px), 20% 100%, 17.5% calc(100% - 10px), 15% 100%, 12.5% calc(100% - 10px), 10% 100%, 7.5% calc(100% - 10px), 5% 100%, 2.5% calc(100% - 10px), 0 100%);
-  --zack-oben: polygon(0 14px, 2.083% 0, 4.167% 14px, 6.25% 0, 8.333% 14px, 10.417% 0, 12.5% 14px, 14.583% 0, 16.667% 14px, 18.75% 0, 20.833% 14px, 22.917% 0, 25% 14px, 27.083% 0, 29.167% 14px, 31.25% 0, 33.333% 14px, 35.417% 0, 37.5% 14px, 39.583% 0, 41.667% 14px, 43.75% 0, 45.833% 14px, 47.917% 0, 50% 14px, 52.083% 0, 54.167% 14px, 56.25% 0, 58.333% 14px, 60.417% 0, 62.5% 14px, 64.583% 0, 66.667% 14px, 68.75% 0, 70.833% 14px, 72.917% 0, 75% 14px, 77.083% 0, 79.167% 14px, 81.25% 0, 83.333% 14px, 85.417% 0, 87.5% 14px, 89.583% 0, 91.667% 14px, 93.75% 0, 95.833% 14px, 97.917% 0, 100% 14px, 100% 100%, 0 100%);
   --trapez: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
 }
 
@@ -326,7 +324,7 @@ html:not(.js) .kopf__menu { display: none; }
 .laufzettel {
   position: relative;
   background: var(--surface);
-  clip-path: var(--zack-unten);
+  border-radius: var(--radius-card);
   padding: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px) clamp(48px, 5vw, 72px);
   max-width: 640px;
 }
@@ -465,8 +463,6 @@ html:not(.js) .kopf__menu { display: none; }
 /* ---------- Fuß: die Rückseite der Mappe ---------- */
 .fuss {
   background: var(--brand-dark); color: var(--on-dark);
-  clip-path: var(--zack-oben);
-  padding-top: 14px;
 }
 .fuss__inner {
   max-width: var(--page-max); margin: 0 auto;
@@ -643,8 +639,7 @@ html:not(.js) .kopf__menu { display: none; }
 .verzeichnis-rahmen { padding-top: clamp(40px, 5vw, 72px); }
 .verzeichnis {
   background: var(--surface);
-  clip-path: var(--zack-unten);
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  border-radius: var(--radius-card);
   padding: clamp(8px, 2vw, 24px) clamp(24px, 4vw, 56px) clamp(40px, 4vw, 64px);
 }
 .bereich {
@@ -666,7 +661,7 @@ html:not(.js) .kopf__menu { display: none; }
 .blatt--preise {
   background: var(--brand); color: var(--bg);
   padding-bottom: clamp(64px, 8vw, 128px);
-  margin-bottom: var(--section-gap); /* helle Fläche vor der gezackten Fußkante, wie auf der Startseite */
+  margin-bottom: var(--section-gap); /* helle Fläche vor der Fußzeile, wie auf der Startseite */
 }
 .blatt--preise ::selection { background: var(--bg); color: var(--brand); }
 .blatt--preise :focus-visible { outline: var(--focus-ring-on-dark); }
