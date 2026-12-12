@@ -661,7 +661,6 @@ html:not(.js) .kopf__menu { display: none; }
 .blatt--preise {
   background: var(--brand); color: var(--bg);
   padding-bottom: clamp(64px, 8vw, 128px);
-  margin-bottom: var(--section-gap); /* helle Fläche vor der Fußzeile, wie auf der Startseite */
 }
 .blatt--preise ::selection { background: var(--bg); color: var(--brand); }
 .blatt--preise :focus-visible { outline: var(--focus-ring-on-dark); }
