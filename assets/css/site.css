@@ -1382,3 +1382,4 @@ html:not(.js) .kopf__menu { display: none; }
 @media (max-width: 1000px) { .stimmen__band { --spalte: calc((100% - var(--space-5)) / 2); } }
 @media (max-width: 640px)  { .stimmen__band { --spalte: 86%; } .stimmen__pfeile { display: none; } }
 @media (prefers-reduced-motion: reduce) { .stimmen__band { scroll-behavior: auto; } }
+.stimme__text p + p { margin-top: var(--space-3); }
