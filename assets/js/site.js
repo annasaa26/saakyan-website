@@ -189,6 +189,30 @@
     setzeAktiv(0);
   });
 
+  /* ---------- Stimmen: Pfeile zum Weiterblättern (Wischen und Scrollen gehen auch ohne Skript) ---------- */
+  document.querySelectorAll('[data-stimmen]').forEach(function (s) {
+    var band = s.querySelector('.stimmen__band');
+    var pfeile = s.querySelector('.stimmen__pfeile');
+    if (!band || !pfeile) return;
+    var knoepfe = pfeile.querySelectorAll('button');
+    function schritt() { var k = band.querySelector('.stimme'); return k ? k.getBoundingClientRect().width + parseFloat(getComputedStyle(band).columnGap || 0) : band.clientWidth; }
+    function stand() {
+      var passt = band.scrollWidth <= band.clientWidth + 4;
+      pfeile.hidden = passt;
+      knoepfe[0].disabled = band.scrollLeft <= 4;
+      knoepfe[1].disabled = band.scrollLeft + band.clientWidth >= band.scrollWidth - 4;
+    }
+    knoepfe.forEach(function (b) {
+      b.addEventListener('click', function () {
+        band.scrollBy({ left: Number(b.dataset.richtung) * schritt(), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    var q = false;
+    band.addEventListener('scroll', function () { if (q) return; q = true; window.requestAnimationFrame(function () { q = false; stand(); }); }, { passive: true });
+    window.addEventListener('resize', stand);
+    stand();
+  });
+
   /* ---------- Eingänge: Blätter, Reiter, Zeilen ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     document.querySelectorAll('[data-reveal]').forEach(function (block) {

@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261208.1">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261208.5">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261212.1">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
 {
@@ -658,6 +658,40 @@
           <li>Beim BAFA als Beraterin gelistet</li>
         </ul>
       </div>
+
+      <!-- Stimmen: Google-Bewertungen, statisch im Wortlaut (kein Google-Skript, kein Review-Markup: für Eigenbewertungen zeigt Google keine Sterne) -->
+      <div class="stimmen" data-stimmen>
+        <div class="stimmen__kopf">
+          <h3 class="stimmen__titel" id="h-stimmen">Das sagen Teilnehmerinnen und Kunden</h3>
+          <div class="stimmen__pfeile" hidden>
+            <button type="button" class="stimmen__pfeil" data-richtung="-1" aria-controls="stimmen-band"><span aria-hidden="true">←</span><span class="sr-only">Vorherige Bewertungen</span></button>
+            <button type="button" class="stimmen__pfeil" data-richtung="1" aria-controls="stimmen-band"><span aria-hidden="true">→</span><span class="sr-only">Nächste Bewertungen</span></button>
+          </div>
+        </div>
+        <ul class="stimmen__band" id="stimmen-band" tabindex="0" aria-labelledby="h-stimmen">
+            <li class="stimme">
+              <p class="stimme__sterne" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="stimme__text"><p>[PLATZHALTER 1: Wortlaut der Google-Bewertung]</p></blockquote>
+              <p class="stimme__wer">[Name wie bei Google]<span>[Anlass], [Monat Jahr]</span></p>
+            </li>
+            <li class="stimme">
+              <p class="stimme__sterne" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="stimme__text"><p>[PLATZHALTER 2: Wortlaut der Google-Bewertung]</p></blockquote>
+              <p class="stimme__wer">[Name wie bei Google]<span>[Anlass], [Monat Jahr]</span></p>
+            </li>
+            <li class="stimme">
+              <p class="stimme__sterne" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="stimme__text"><p>[PLATZHALTER 3: Wortlaut der Google-Bewertung]</p></blockquote>
+              <p class="stimme__wer">[Name wie bei Google]<span>[Anlass], [Monat Jahr]</span></p>
+            </li>
+            <li class="stimme">
+              <p class="stimme__sterne" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote class="stimme__text"><p>[PLATZHALTER 4: Wortlaut der Google-Bewertung]</p></blockquote>
+              <p class="stimme__wer">[Name wie bei Google]<span>[Anlass], [Monat Jahr]</span></p>
+            </li>
+        </ul>
+        <p class="stimmen__quelle">[HERKUNFTSSATZ, von Anna zu bestätigen] <a class="textlink" href="https://www.google.com/maps?cid=13254210406396700104" rel="noopener">Bewertungen auf Google ansehen</a></p>
+      </div>
     </section>
 
     <!-- Register 5: Häufige Fragen -->
@@ -793,6 +827,6 @@
   </footer>
 
   <script src="assets/js/botpoison.js" defer></script>
-  <script src="assets/js/site.js?v=20261208.3" defer></script>
+  <script src="assets/js/site.js?v=20261212.1" defer></script>
 </body>
 </html>
