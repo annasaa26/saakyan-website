@@ -1378,7 +1378,7 @@ html:not(.js) .kopf__menu { display: none; }
 .stimme__wer { margin-top: auto; font-weight: var(--weight-semibold); color: var(--brand); }
 .stimme__wer span { display: block; margin-top: 2px; font-weight: var(--weight-regular); color: var(--text-secondary); font-size: var(--text-small); }
 .stimmen__quelle { margin-top: var(--space-2); font-size: var(--text-small); color: var(--text-secondary); }
-.stimmen__quelle .textlink { margin-left: var(--space-2); }
+
 @media (max-width: 1000px) { .stimmen__band { --spalte: calc((100% - var(--space-5)) / 2); } }
 @media (max-width: 640px)  { .stimmen__band { --spalte: 86%; } .stimmen__pfeile { display: none; } }
 @media (prefers-reduced-motion: reduce) { .stimmen__band { scroll-behavior: auto; } }
