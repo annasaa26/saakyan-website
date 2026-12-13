@@ -1283,6 +1283,22 @@ html:not(.js) .kopf__menu { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .beitraege .karte:hover .textlink { text-decoration-color: var(--brand); }
 }
+/* Neuester Beitrag als große Karte über die ganze Breite (ab Tablet quer: Bild links, Text rechts) */
+.beitraege .karte--gross .karte__titel { font-size: var(--text-h3-v4); }
+@media (min-width: 860px) {
+  .beitraege .karte--gross {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(24px, 3vw, 40px); row-gap: var(--space-3);
+  }
+  .beitraege .karte--gross .karte__bild { grid-column: 1; grid-row: 1 / -1; align-self: center; }
+  .beitraege .karte--gross > :not(.karte__bild) { grid-column: 2; }
+  .beitraege .karte--gross .karte__thema { grid-row: 2; }
+  .beitraege .karte--gross .karte__titel { grid-row: 3; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .beitraege .karte--gross p:not(.karte__thema) { grid-row: 4; }
+  .beitraege .karte--gross .karte__link { grid-row: 5; margin-top: 0; align-self: start; }
+}
 .beitrag__meta { font-size: var(--text-small); color: var(--text-secondary); }
 .beitrag__meta a { color: inherit; }
 .kurzzeile a { color: inherit; text-underline-offset: 0.2em; }

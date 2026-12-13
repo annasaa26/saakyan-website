@@ -23,7 +23,7 @@
   <link rel="preload" href="/assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-sans-3-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20261208.1">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261213.1">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261213.2">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
 {
@@ -131,8 +131,15 @@
     <section class="blatt blatt--thema" id="beitraege" aria-label="Beiträge">
       <div class="blatt__kante"><p class="reiter" aria-hidden="true">Beiträge</p></div>
       <div>
-        <!-- Neuer Beitrag: Karte hier kopieren (neueste oben) und denselben Eintrag im JSON-LD oben (ItemList) ergänzen. -->
+        <!-- Reihenfolge: Der Einstiegsbeitrag steht fest oben als große Karte (karte--gross, ohne loading="lazy"). Neue Beiträge direkt darunter einfügen (neueste zuerst) und denselben Eintrag im JSON-LD oben (ItemList) ergänzen. -->
         <ul class="beitraege" data-reveal>
+          <li class="karte karte--gross" data-reveal-item>
+            <img class="karte__bild" src="/assets/ratgeber/ki-im-betrieb-anfangen.jpg?v=7" width="1200" height="630" alt="">
+            <p class="karte__thema">Einstieg</p>
+            <h2 class="karte__titel"><a href="/ratgeber/ki-im-betrieb-anfangen.html">Wie fange ich mit KI in meinem Betrieb an?</a></h2>
+            <p>Wie kleine Dienstleistungsbetriebe mit KI anfangen: eine Aufgabe auswählen, Informationen sammeln, im Alltag testen. Sechs Schritte mit Beispiel.</p>
+            <span class="textlink karte__link" aria-hidden="true">Beitrag lesen</span>
+          </li>
           <li class="karte" data-reveal-item>
             <img class="karte__bild" src="/assets/ratgeber/kundendaten-in-ki.jpg?v=2" width="1200" height="630" alt="" loading="lazy">
             <p class="karte__thema">Datenschutz</p>
@@ -152,13 +159,6 @@
             <p class="karte__thema">Aufgaben im Büro</p>
             <h2 class="karte__titel"><a href="/ratgeber/ki-aufgaben-im-buero.html">Welche Büroaufgaben kann KI in einem kleinen Betrieb übernehmen und welche nicht?</a></h2>
             <p>Welche Aufgaben im Büro kleiner Betriebe sich für KI eignen und wo sie weniger passt: Übersicht mit Tabelle, Beispielen nach Branche und Grenzen.</p>
-            <span class="textlink karte__link" aria-hidden="true">Beitrag lesen</span>
-          </li>
-          <li class="karte" data-reveal-item>
-            <img class="karte__bild" src="/assets/ratgeber/ki-im-betrieb-anfangen.jpg?v=7" width="1200" height="630" alt="" loading="lazy">
-            <p class="karte__thema">Einstieg</p>
-            <h2 class="karte__titel"><a href="/ratgeber/ki-im-betrieb-anfangen.html">Wie fange ich mit KI in meinem Betrieb an?</a></h2>
-            <p>Wie kleine Dienstleistungsbetriebe mit KI anfangen: eine Aufgabe auswählen, Informationen sammeln, im Alltag testen. Sechs Schritte mit Beispiel.</p>
             <span class="textlink karte__link" aria-hidden="true">Beitrag lesen</span>
           </li>
         </ul>
