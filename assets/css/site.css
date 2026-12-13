@@ -1287,7 +1287,7 @@ html:not(.js) .kopf__menu { display: none; }
 .beitrag__meta a { color: inherit; }
 .kurzzeile a { color: inherit; text-underline-offset: 0.2em; }
 /* Titelbilder im Ratgeber (1200 × 630). Platzhalter, solange das Bild fehlt. */
-.beitrag__bild { margin: var(--space-4) 0 0; max-width: 880px; }
+.beitrag__bild { margin: var(--space-4) 0 0; }
 .beitrag__bild img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--radius-card); }
 .beitrag__bild figcaption { margin-top: var(--space-2); font-size: var(--text-small); color: var(--text-secondary); }
 .beitrag__bild--leer { aspect-ratio: 1200 / 630; border-radius: var(--radius-card); }
