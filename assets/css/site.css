@@ -468,8 +468,8 @@ html:not(.js) .kopf__menu { display: none; }
 }
 .fuss__inner {
   max-width: var(--page-max); margin: 0 auto;
-  padding: clamp(56px, 7vw, 96px) var(--gutter) var(--space-6);
-  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr); gap: var(--space-7) var(--space-8);
+  padding: clamp(40px, 5vw, 72px) var(--gutter) var(--space-6);
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr); gap: var(--space-6) var(--space-8);
   align-items: start;
 }
 .fuss .wortmarke { color: var(--on-dark); -webkit-text-stroke-color: var(--on-dark); justify-self: start; }
@@ -490,7 +490,7 @@ html:not(.js) .kopf__menu { display: none; }
 .fuss__links a:hover, .fuss__kontakt a:hover, .fuss__recht a:hover, .fuss__hoch:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .fuss__unten {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6);
-  border-top: 1px solid rgba(250, 248, 245, 0.18); padding-top: var(--space-4); margin-top: var(--space-2);
+  border-top: 1px solid rgba(250, 248, 245, 0.18); padding-top: var(--space-4);
   font-size: var(--text-small);
 }
 .fuss__copy { color: var(--on-dark-muted); }
@@ -499,7 +499,7 @@ html:not(.js) .kopf__menu { display: none; }
 .fuss__hoch { margin-left: auto; }
 .fuss a:focus-visible { outline: var(--focus-ring-on-dark); }
 @media (max-width: 900px) {
-  .fuss__inner { grid-template-columns: 1fr; gap: var(--space-7); }
+  .fuss__inner { grid-template-columns: 1fr; gap: var(--space-6); }
 }
 /* Handy: Gruppen in zwei Spalten, Rechtliches und „Nach oben“ in einer Zeile */
 @media (max-width: 600px) {
