@@ -498,6 +498,10 @@ html:not(.js) .kopf__menu { display: none; }
 .fuss__recht a { color: var(--on-dark-muted); }
 .fuss__hoch { margin-left: auto; }
 .fuss a:focus-visible { outline: var(--focus-ring-on-dark); }
+/* Gruppentitel optisch auf Höhe der Wortmarke: deren Schrift sitzt 6 px tiefer in ihrem 44-px-Feld */
+@media (min-width: 901px) {
+  .fuss__nav { padding-top: 6px; }
+}
 @media (max-width: 900px) {
   .fuss__inner { grid-template-columns: 1fr; gap: var(--space-6); }
 }
