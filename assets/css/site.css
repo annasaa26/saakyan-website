@@ -460,33 +460,55 @@ html:not(.js) .kopf__menu { display: none; }
 .coupon__status:empty { display: none; }
 .coupon__status { background: var(--bg); color: var(--text); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); font-weight: var(--weight-semibold); }
 
-/* ---------- Fuß: die Rückseite der Mappe ---------- */
+/* ---------- Fuß: die Rückseite der Mappe ----------
+   Aufbau wie ein Verzeichnis: Marke mit Kontakt links, drei Gruppen mit kleinen Titeln,
+   darunter eine schmale Leiste mit Copyright, Rechtlichem und „Nach oben“ */
 .fuss {
   background: var(--brand-dark); color: var(--on-dark);
 }
 .fuss__inner {
   max-width: var(--page-max); margin: 0 auto;
-  padding: clamp(56px, 7vw, 104px) var(--gutter) var(--space-7);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-6) var(--space-7);
-  align-items: end;
+  padding: clamp(56px, 7vw, 96px) var(--gutter) var(--space-6);
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr); gap: var(--space-7) var(--space-8);
+  align-items: start;
 }
-.fuss .wortmarke { color: var(--on-dark); -webkit-text-stroke-color: var(--on-dark); grid-column: 1 / -1; justify-self: start; }
-.fuss__zeilen { display: grid; gap: var(--space-3); }
-.fuss__claim { font-size: var(--text-body); text-wrap: balance; }
-.fuss__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
-.fuss__links a, .fuss__hoch { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-.fuss__copy { color: var(--on-dark-muted); font-size: var(--text-small); }
-.fuss__hoch { grid-column: 2; justify-self: end; }
+.fuss .wortmarke { color: var(--on-dark); -webkit-text-stroke-color: var(--on-dark); justify-self: start; }
+.fuss__marke { display: grid; gap: var(--space-4); justify-items: start; }
+.fuss__claim { font-size: var(--text-body); line-height: 1.45; }
+.fuss__ort { display: block; color: var(--on-dark-muted); }
+.fuss__kontakt { display: grid; margin-top: var(--space-2); }
+.fuss__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.fuss__titel {
+  font-size: 0.875rem; font-weight: var(--weight-semibold); letter-spacing: 0.02em;
+  color: var(--on-dark-muted); margin-bottom: var(--space-2);
+}
+.fuss__links { display: grid; }
+.fuss__links a, .fuss__kontakt a, .fuss__recht a, .fuss__hoch {
+  color: var(--on-dark); display: inline-flex; align-items: center; min-height: 40px;
+  text-decoration: none;
+}
+.fuss__links a:hover, .fuss__kontakt a:hover, .fuss__recht a:hover, .fuss__hoch:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.fuss__unten {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6);
+  border-top: 1px solid rgba(250, 248, 245, 0.18); padding-top: var(--space-4); margin-top: var(--space-2);
+  font-size: var(--text-small);
+}
+.fuss__copy { color: var(--on-dark-muted); }
+.fuss__recht { display: flex; gap: 0 var(--space-5); }
+.fuss__recht a { color: var(--on-dark-muted); }
+.fuss__hoch { margin-left: auto; }
 .fuss a:focus-visible { outline: var(--focus-ring-on-dark); }
-/* Handy: Links in zwei ruhigen Spalten, Ortsangabe in eigener Zeile ohne Trennpunkt */
+@media (max-width: 900px) {
+  .fuss__inner { grid-template-columns: 1fr; gap: var(--space-7); }
+}
+/* Handy: Gruppen in zwei Spalten, Rechtliches und „Nach oben“ in einer Zeile */
 @media (max-width: 600px) {
-  .fuss__zeilen { grid-column: 1 / -1; grid-row: 2; }
-  .fuss__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
-  /* „Nach oben“ liegt in derselben Rasterzeile rechts unten, auf Höhe der Copyright-Zeile */
-  .fuss__hoch { grid-row: 2; align-self: end; margin-bottom: -10px; }
-  .fuss__claim { text-wrap: wrap; }
-  .fuss__trenner { display: none; }
-  .fuss__ort { display: block; }
+  .fuss__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-5); }
+  /* „Angebot“ links über zwei Zeilen, „Wissen“ und „Kennenlernen“ rechts untereinander */
+  .fuss__gruppe:first-child { grid-row: span 2; }
+  .fuss__links a, .fuss__kontakt a, .fuss__recht a, .fuss__hoch { min-height: 44px; }
+  .fuss__unten { gap: 0 var(--space-5); }
+  .fuss__copy { order: 3; flex-basis: 100%; padding-top: var(--space-2); }
 }
 
 /* Unterstreichung von „von vorn?“ (HeroV2: dünne Linie statt Markerbalken), Koralle nur als Fläche */
@@ -566,7 +588,6 @@ html:not(.js) .kopf__menu { display: none; }
   .coupon { margin-inline: 12px !important; }
   .coupon__links, .coupon__form { padding: 28px 20px; }
   .brief__abriss { grid-template-columns: 1fr; }
-  .fuss__inner { grid-template-columns: 1fr auto; }
 }
 
 
@@ -585,7 +606,7 @@ html:not(.js) .kopf__menu { display: none; }
 
 /* Aktuelle Seite in Kopf und Fuß: dieselbe Koralle-Unterstreichung wie beim Überfahren */
 .kopf__nav ul a[aria-current="page"]::after { transform: scaleX(1); }
-.fuss__links a[aria-current="page"] { text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.fuss a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 
 /* Häkchen-Liste: kleines Petrol-Häkchen aus dem Aufgabenzettel als Aufzählungszeichen */
 .haken-liste { display: grid; gap: var(--space-3); }
